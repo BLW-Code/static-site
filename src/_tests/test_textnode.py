@@ -1,5 +1,5 @@
 import unittest
-from src.textnode import *
+from textnode import *
 
 class TestTextNode(unittest.TestCase):
     def test_eq(self):
