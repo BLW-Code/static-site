@@ -8,12 +8,7 @@ class TextType(Enum):
     CODE = "code"
     LINK = "a"
     IMAGE = "img"
-    HEADING_1 = "h1"
-    HEADING_2 = "h2"
-    HEADING_3 = "h3"
-    HEADING_4 = "h4"
-    HEADING_5 = "h5"
-    HEADING_6 = "h6"
+    LIST_ITEM = "li"
     
 
 class TextNode:
@@ -34,7 +29,7 @@ class TextNode:
 def text_node_to_html_node(text_node: TextNode) -> LeafNode:
     match(text_node.text_type):
         case TextType.LINK:
-            props = {"href": text_node.url}
+            props = {"href": text_node.url} if text_node.url else None
             return LeafNode(text_node.text_type.value, text_node.text, props)
         case TextType.IMAGE:
             props = {

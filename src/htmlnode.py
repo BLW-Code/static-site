@@ -1,5 +1,5 @@
 class HTMLNode:
-    def __init__(self, tag:str | None = None, value: str | None = None, children: list[HTMLNode] | None = None, props: dict[str, str] | None = None ) -> None:
+    def __init__(self, tag:str | None = None, value: str | None = None, children: list["HTMLNode"] | None = None, props: dict[str, str] | None = None ) -> None:
         self.tag = tag.strip() if isinstance(tag, str) else None
         self.value = value
         self.children = children
@@ -38,7 +38,7 @@ class LeafNode(HTMLNode):
 
 
 class ParentNode(HTMLNode):
-    def __init__(self, tag: str, children: list[HTMLNode], props: dict[str, str] = None) -> None:
+    def __init__(self, tag: str, children: list[HTMLNode], props: dict[str, str] | None = None) -> None:
         super().__init__(tag, None, children, props)
 
     def __repr__(self):
