@@ -205,6 +205,14 @@ class TestMarkdownParser(unittest.TestCase):
         new_nodes = text_to_textnodes(text)
         self.assertEqual(answer, new_nodes)
 
+    def test_text_to_textnodes_list_with_links(self):
+        text = "[Why Glorfindel is More Impressive than Legolas](/blog/glorfindel)"
+        new_nodes = text_to_textnodes(text)
+        answer = [
+            TextNode("Why Glorfindel is More Impressive than Legolas", TextType.LINK, "/blog/glorfindel")
+        ]
+        self.assertEqual(answer, new_nodes)
+
     def test_text_to_textnodes_just_text(self):
         text="This is text"
         answer=[

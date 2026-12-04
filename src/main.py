@@ -1,13 +1,20 @@
 from textnode import TextNode, TextType
+from pathlib import Path
+from copy_static import copy_directory
+from generate_page import generate_page, generate_page_recursive
 
 
 def main():
-    type_1 = TextType.TEXT
-    example_1 = TextNode("hello world", type_1)
-    type_2 = TextType.LINK
-    example_2 = TextNode("learn more", type_2, "https://www.boot.dev")
-    print(example_1)
-    print(example_2)
+    script_dir = Path(__file__).resolve().parent.parent
+    static_source = script_dir / "static"
+    destination = script_dir / "public"
+    copy_directory(static_source, destination)
+
+    content_folder = script_dir / "content"
+    template_page = script_dir / "template.html"
+    destination_folder = script_dir / "public"
+    generate_page_recursive(content_folder, template_page, destination_folder)
+    
 
 if __name__ == "__main__":
     main()
