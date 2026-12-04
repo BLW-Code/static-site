@@ -11,7 +11,7 @@ def extract_title(markdown:str) -> str:
     else:
         raise ValueError(f"Markdown does not begin with title {markdown[:20]}")
 
-def generate_page(from_path: Path, template_path: Path, dest_path: Path):
+def generate_page(from_path: Path, template_path: Path, dest_path: Path, basepath:str):
     if not os.path.exists(from_path):
         raise ValueError(f"Invalid from_path path: {from_path}")
 
@@ -33,6 +33,8 @@ def generate_page(from_path: Path, template_path: Path, dest_path: Path):
     template_str = template_path.read_text()
     template_str = template_str.replace("{{ Title }}", page_title)
     template_str = template_str.replace("{{ Content }}", md_html)
+    template_str = template_str.replace('href="/', f'href="{basepath}')
+    template_str = template_str.replace('src="/', f'src="{basepath}')
 
     parent_directory = dest_path.resolve().parent
     print(f"making directory: {parent_directory}")
@@ -40,8 +42,8 @@ def generate_page(from_path: Path, template_path: Path, dest_path: Path):
     dest_path.touch()
     dest_path.write_text(template_str)
 
-def generate_page_recursive(content_folder:Path, template_page: Path, destination_folder):
+def generate_page_recursive(content_folder:Path, template_page: Path, destination_folder, basepath:str):
     for file in content_folder.rglob("*.md"):
         file_name = file.stem + ".html"
         destination_page = destination_folder / file.parent.relative_to(content_folder) / file_name
-        generate_page(file, template_page, destination_page)
+        generate_page(file, template_page, destination_page, basepath)

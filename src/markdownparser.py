@@ -63,7 +63,6 @@ def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
 
     for node in old_nodes:
         if node.text_type != TextType.TEXT:
-            print(node)
             new_nodes.append(node)
             continue
         node_text = node.text
@@ -221,7 +220,7 @@ def markdown_to_html_node(markdown:str):
         block_text = remove_block_delimiters(block_type, block)
         block_children = []
         list_types = [BlockType.ORDERED_LIST, BlockType.UNORDERED_LIST]
-        
+
         if block_type != BlockType.CODE and block_type not in list_types:
             if block_type == BlockType.PARAGRAPH:
                 block_text = block_text.replace("\n", " ")
